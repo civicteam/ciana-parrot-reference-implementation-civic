@@ -1,0 +1,52 @@
+agent:
+  workspace: "./workspace"
+  data_dir: "./data"
+  max_tool_iterations: 42
+
+provider:
+  name: "anthropic"
+  model: "claude-sonnet-4-6"
+  api_key: "${ANTHROPIC_API_KEY}"
+  temperature: 0
+  max_tokens: 8192
+
+channels:
+  telegram:
+    enabled: true
+    token: "${TELEGRAM_BOT_TOKEN}"
+    trigger: "@Ciana"
+    allowed_users: []
+
+scheduler:
+  enabled: true
+  poll_interval: 60
+  data_file: "./data/scheduled_tasks.json"
+
+# ── Civic MCP Gateway ──────────────────────────────────────────────
+# Connects CianaParrot to Google Calendar and Gmail via Civic Hub.
+# Civic handles OAuth, token refresh, guardrails, and audit logging.
+# Generate your token at: app.civic.com → Install → MCP URL
+mcp_servers:
+  civic:
+    transport: "streamable_http"
+    url: "${CIVIC_URL}"
+    headers:
+      Authorization: "Bearer ${CIVIC_TOKEN}"
+    timeout: 180
+
+skills:
+  directory: "skills"
+  enabled: true
+
+web:
+  brave_api_key: "${BRAVE_API_KEY}"
+  fetch_timeout: 42
+
+transcription:
+  enabled: false
+
+gateway:
+  enabled: false
+
+logging:
+  level: "INFO"
